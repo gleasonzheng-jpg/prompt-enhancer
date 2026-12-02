@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-label="prompt-enhancer architecture preview">
+  <defs>
+    <linearGradient id="topGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58A6FF" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#3FB950" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#58A6FF" stop-opacity="0.22"/>
+    </linearGradient>
+    <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#58A6FF"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="1200" height="540" rx="16" fill="#0D1117"/>
+  <rect x="24" y="24" width="1152" height="492" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+
+  <!-- Title Bar -->
+  <path d="M24,36 C24,29.373 29.373,24 36,24 L1164,24 C1170.627,24 1176,29.373 1176,36 L1176,68 L24,68 Z" fill="#1C2128"/>
+  <line x1="24" y1="68" x2="1176" y2="68" stroke="#30363D" stroke-width="1"/>
+  <circle cx="50" cy="46" r="6" fill="#FF5F56"/>
+  <circle cx="70" cy="46" r="6" fill="#FFBD2E"/>
+  <circle cx="90" cy="46" r="6" fill="#27C93F"/>
+  <text x="114" y="51" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600">gleasonzheng-jpg / prompt-enhancer</text>
+  <rect x="954" y="33" width="200" height="26" rx="13" fill="#122138" stroke="#58A6FF" stroke-width="1"/>
+  <text x="1054" y="50" text-anchor="middle" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">AGENT SKILL · v1.0.0</text>
+
+  <!-- Header Strip -->
+  <rect x="48" y="84" width="1104" height="44" rx="8" fill="url(#topGlow)" stroke="#30363D" stroke-width="1"/>
+  <text x="68" y="111" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Structured Prompt Enhancement Without Altering User Intent or Fabricating Facts</text>
+  <line x1="376" y1="312" x2="412" y2="312" stroke="#58A6FF" stroke-width="2.2" marker-end="url(#arrowHead)"/>
+  <line x1="788" y1="312" x2="824" y2="312" stroke="#58A6FF" stroke-width="2.2" marker-end="url(#arrowHead)"/>
+  <!-- Card 1 -->
+  <rect x="48" y="146" width="320" height="330" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="48" y="146" width="320" height="4" rx="2" fill="#8B949E"/>
+  <rect x="66" y="164" width="82" height="22" rx="6" fill="#1C2128" stroke="#8B949E" stroke-width="1"/>
+  <text x="75" y="179" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">01 INPUT</text>
+  <text x="66" y="210" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Raw Prompt + Context</text>
+  <line x1="66" y1="222" x2="350" y2="222" stroke="#21262D" stroke-width="1"/>
+  <rect x="66" y="240" width="284" height="84" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="78" y="260" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">USER PROMPT (VAGUE)</text>
+  <text x="78" y="279" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">&quot;Write a Python function to read</text>
+  <text x="78" y="297" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">a CSV and count words per row&quot;</text>
+  <rect x="66" y="336" width="284" height="88" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="78" y="356" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">OPTIONAL CONTEXT</text>
+  <text x="78" y="375" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Target : coding / writing / generic</text>
+  <text x="78" y="393" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Tier   : light | standard | deep</text>
+  <text x="78" y="411" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Output : markdown | json</text>
+  <rect x="66" y="436" width="92" height="24" rx="12" fill="#161B22" stroke="#58A6FF" stroke-width="1"/>
+  <text x="112.0" y="452" text-anchor="middle" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">local-only</text>
+  <rect x="166.0" y="436" width="99" height="24" rx="12" fill="#161B22" stroke="#3FB950" stroke-width="1"/>
+  <text x="215.7" y="452" text-anchor="middle" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">redact mode</text>
+  <!-- Card 2 -->
+  <rect x="420" y="146" width="360" height="330" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="420" y="146" width="360" height="4" rx="2" fill="#58A6FF"/>
+  <rect x="438" y="164" width="106" height="22" rx="6" fill="#1C2128" stroke="#58A6FF" stroke-width="1"/>
+  <text x="447" y="179" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">02 PIPELINE</text>
+  <text x="438" y="210" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">5-Step Guarded Rewrite</text>
+  <line x1="438" y1="222" x2="762" y2="222" stroke="#21262D" stroke-width="1"/>
+  <rect x="438" y="240" width="324" height="124" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="450" y="260" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">WORKFLOW (SKILL.md)</text>
+  <text x="450" y="279" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">1. Capture input, language &amp; tier</text>
+  <text x="450" y="297" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">2. Lock core intent anchor (1 sentence)</text>
+  <text x="450" y="315" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">3. Scan gaps: task / rules / out / ambig</text>
+  <text x="450" y="333" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">4. Targeted rewrite + [TBD] unknowns</text>
+  <text x="450" y="351" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">5. Run deterministic validator</text>
+  <rect x="438" y="376" width="324" height="90" rx="8" fill="#0F1D17" stroke="#2EA043" stroke-width="1"/>
+  <text x="450" y="396" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">scripts/validate_output.py [PASS]</text>
+  <text x="450" y="415" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">[OK] 3 ordered blocks &amp; task line</text>
+  <text x="450" y="433" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">[OK] No banned fluff or orphan [TBD]</text>
+  <text x="450" y="451" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">[OK] Growth &lt;= max(60%, 200 chars)</text>
+  <!-- Card 3 -->
+  <rect x="832" y="146" width="320" height="330" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="832" y="146" width="320" height="4" rx="2" fill="#3FB950"/>
+  <rect x="850" y="164" width="90" height="22" rx="6" fill="#1C2128" stroke="#3FB950" stroke-width="1"/>
+  <text x="859" y="179" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">03 OUTPUT</text>
+  <text x="850" y="210" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">3-Block Executable Spec</text>
+  <line x1="850" y1="222" x2="1134" y2="222" stroke="#21262D" stroke-width="1"/>
+  <rect x="850" y="240" width="284" height="86" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="862" y="260" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">1. ENHANCED PROMPT</text>
+  <text x="862" y="279" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Task + Constraints (stdlib only)</text>
+  <text x="862" y="297" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Output (typed fn + docstring)</text>
+  <text x="862" y="315" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Accept (empty=0, split whitespace)</text>
+  <rect x="850" y="338" width="284" height="68" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="862" y="358" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">2. 4-COL CHANGE LOG</text>
+  <text x="862" y="377" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">| Section | Raw | Change | Rule |</text>
+  <text x="862" y="395" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Every diff traceable line-by-line</text>
+  <rect x="850" y="418" width="284" height="48" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="862" y="438" fill="#FFA657" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">3. OPEN QUESTIONS [TBD]</text>
+  <text x="862" y="457" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">- [TBD: Require pandas?]</text>
+
+  <!-- Footer -->
+  <text x="48" y="500" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Modes: Auto (fast) | Full (5-step + check)  ·  Tiers: light | standard | deep  ·  Outputs: Markdown | JSON</text>
+  <text x="1152" y="500" text-anchor="end" fill="#6E7681" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">MIT License · github.com/gleasonzheng-jpg/prompt-enhancer</text>
+</svg>
