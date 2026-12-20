@@ -1,53 +1,27 @@
-# 配置
+# Preferences and compatibility
 
-本文件集中存放可调参数。SKILL.md 不写死偏好,改配置不必改流程。
+Interpret settings only from the live user. “这次只给成稿” selects minimal for one turn. “以后增强都先确认” saves confirm. “查看偏好” shows stored and effective settings. “重置个人偏好” clears only this skill's personal file. Ask only if scope or value is unclear. Offer the defaults without blocking first use. No storage without a request to remember. Without filesystem support use session settings and disclose the limitation. Cross-agent transfer is opt-in, export only validated settings.
 
-## 默认参数
+Python 3.9+ optional helper, from this skill directory. Only pass allowlisted values. Never interpolate source text into shell commands.
 
-| 参数 | 默认值 | 可选值 | 说明 |
-|---|---|---|---|
-| name | prompt-enhancer | 固定 | frontmatter 标识符 |
-| 显式触发前缀 | `/增强`、`增强提示词：` | 固定 | 对抗自动触发的 undertrigger;用户主动输入即必定走本 Skill |
-| 增强档位 | standard | light / standard / deep | light=只消歧+补输出格式;standard=四类缺口全补;deep=允许重排结构(仍不改原意) |
-| 目标 Agent 类型 | generic | coding / writing / research / generic | 决定输出模板与术语,避免给不适用的格式 |
-| 保留原意与语言 | true | 固定(不可关) | 输出语言=输入语言;不新增用户未表达的目标;显式数字/名称/数值逐字保留 |
-| 事实策略 | mark-unknown | 固定 | 缺失事实一律 `【待确认：…】`,禁止编造或联网补 |
-| 改写幅度上限 | 新增 ≤ max(原文×60%, 200 字) | 数值 | 超过即视为过度改写,回退到只补缺口;deep 档放宽至 100% 且必须逐条变更。200 字下限解决"短原文用 60% 会误判"的矛盾(设计示例 B:原文 20 字→增强 172 字,新增 152 字,按纯 60% 会失败);真正防过度改写靠"只补缺口+逐条变更",此上限只是兜底 |
-| 输出模式 | markdown | markdown / json | markdown=人读+复制;json=pipeline handoff |
-| 隐私模式 | local-only | local-only / redact | redact=先对密钥/手机号等打码占位再处理 |
+```sh
+python3 scripts/policy.py show
+python3 scripts/policy.py set --values '{"execution":"confirm"}'
+python3 scripts/policy.py plan --intent direct --authorized --values '{"display":"minimal"}'
+python3 scripts/policy.py reset
+```
 
-## 档位行为对照
+Personal file is `$XDG_CONFIG_HOME/prompt-enhancer/preferences.json` (default root `~/.config`). Read it before resolving choices if permitted. Pass trusted project settings via --workspace as JSON, current overrides via --values. A host may supply existing user preferences as the personal layer. Keep modified v1 config values and original files during migration. With corrupt settings stop at review and offer repair. No persistence of live authorization.
 
-| 档位 | 消歧 | 补输出格式 | 补必要上下文 | 补约束/验收 | 结构重排 |
-|---|---|---|---|---|---|
-| light | 是 | 是 | 否 | 否 | 否 |
-| standard | 是 | 是 | 是 | 是 | 否 |
-| deep | 是 | 是 | 是 | 是 | 是(不改原意) |
+|Key|Default first|Meaning|
+|---|---|---|
+|display|balanced, minimal, learning|Depth of explanation|
+|execution|adaptive, only, execute, confirm|Enhance Only, Enhance & Execute and Enhance & Confirm use the short codes after adaptive|
+|tier / 档位|standard, light, deep|Fill real gaps, disambiguate and specify format only, or allow restructuring respectively|
+|target_agent / 目标 Agent|generic, coding, writing, research|Focus on artifact, interface, audience or evidence respectively|
+|output / 输出|markdown, json|JSON uses v1 handoff only|
+|privacy / 隐私|local-only, redact|No extra transmission. In redact replace identifiers before processing. The current host still sees supplied input.|
 
-## 目标 Agent 输出模板
+Accept 领域 as one-turn context. Keep v1 growth budget max(200 characters, 60% of original or 100% for deep). Preserve language, numbers and meaning regardless of tier. Do not invent facts. Mark unresolved items in v1 as 【待确认：…】.
 
-生成"增强版"时按以下侧重组织,不套无关格式:
-
-- **generic**:目标 / 输入材料 / 约束 / 输出 / 验收,五段齐全即可,不预设领域术语。
-- **coding**:强调函数签名、输入输出类型、依赖限制、边界条件、可运行示例、验收用例。
-- **writing**:强调目标读者、语气、篇幅、结构、必须包含/必须避免的要点。
-- **research**:强调研究问题、范围边界、证据来源要求、结论格式、不确定性标注。
-
-若目标 Agent 明确不接受 Markdown(如纯文本 API),降级为纯文本分节,并在"变更说明"注明降级。
-
-## 禁用套话(出现即判自检失败)
-
-- "作为一个 AI"、"请注意以下是增强结果"、"希望对你有帮助"
-- "专业一点"、"写好一点"、"优化一下"(不可判定,须替换为具体判据)
-- "根据您的要求"(旁白,不进增强版正文)
-
-## 术语表
-
-- **缺口**:缺失会导致目标 Agent 猜错的信息。不是所有缺失都是缺口——只有影响执行的才是。
-- **待确认项**:需要用户拍板或提供的事实,以 `【待确认：…】` 占位,不得自行填充。
-- **核心意思**:第 2 步锁定的一句话意图。任何改动不得违背它。
-- **增幅**:增强版相对原文的新增内容字数占比,按 `scripts/validate_output.py` 口径计算。
-
-## 隐私说明
-
-不写文件、不联网、不记日志。增强本身要把原文交给当前会话模型,此步不可避免;`local-only` 仅指 Skill 不产生额外外发与留存。原文含密钥/身份证/手机号时,提醒用户用 `redact` 模式或自行打码。
+For plan classify first. Use --legacy for review prefixes and migrated review calls, --intent edit for draft requests, direct only for an actual live task, discuss for exploration and skip for bypass. Set --blocked for unresolved essentials and --sensitive for action requiring preview. Only set --authorized from the live scope. eligible still requires host checks. --running identifies the current model, --target the destination, --vendor and --family are attested fallback keys, --effort is destination API evidence, --host is the integration environment. Output contains conditional advice, never proof of applying it.

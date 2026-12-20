@@ -7,7 +7,7 @@
 从 --input 读取待交付结果（不传则用 stdin）。输出 JSON 报告到 stdout。
 退出码: 0 = 全部通过; 1 = 有失败项。
 
-检查项（对应 SKILL.md 第 5 步）:
+仅检查旧版中文格式和 JSON 结构，不能验证语义:
   1. 三块齐全且顺序正确（markdown）/ 必需字段齐全（json）
   2. 增强版首行为有效任务行（非空、非纯占位、无禁用套话）
   3. 输出格式可判定（增强版含"输出"或"验收"段）
@@ -82,6 +82,20 @@ def run(text, original, tier, mode):
             add("JSON 可解析", False, f"解析失败: {e}")
             return checks
         add("JSON 可解析", True, "")
+        valid = (
+            isinstance(data, dict)
+            and isinstance(data.get("enhanced"), str)
+            and isinstance(data.get("changes"), list)
+            and all(isinstance(row, dict) and
+                    all(isinstance(row.get(k), str)
+                        for k in ("location", "original", "revised", "basis"))
+                    for row in data["changes"])
+            and isinstance(data.get("open_questions"), list)
+            and all(isinstance(q, str) for q in data["open_questions"])
+        )
+        add("JSON 字段类型", valid, "enhanced, changes, open_questions")
+        if not valid:
+            return checks
         required = ["enhanced", "changes", "open_questions"]
         missing = [k for k in required if k not in data]
         add("必需字段齐全", not missing, f"缺失: {missing}" if missing else "enhanced/changes/open_questions 均在")
@@ -110,7 +124,7 @@ def run(text, original, tier, mode):
         enhanced_text = blocks.get("增强版", "")
         change_rows = table_rows(blocks.get("变更说明", ""))
         pending_text = blocks.get("待确认项", "")
-        pending_items = [l for l in pending_text.splitlines() if l.strip()]
+        pending_items = [line for line in pending_text.splitlines() if line.strip()]
 
     # 检查 2: 任务行 + 禁用套话
     first = first_content_line(enhanced_text)
@@ -119,7 +133,7 @@ def run(text, original, tier, mode):
     task_ok = bool(first) and bool(stripped)
     add("增强版首行为有效任务行", task_ok, f"首行: {first[:80] if first else '(空)'}")
 
-    banned_hit = [b for b in BANNED if b in text]
+    banned_hit = [b for b in BANNED if b in enhanced_text]
     add("无禁用套话", not banned_hit, f"命中: {banned_hit}" if banned_hit else "")
 
     # 检查 3: 输出格式可判定
@@ -143,7 +157,7 @@ def run(text, original, tier, mode):
 
     # 检查 5: 变更说明可追溯
     if original and original.strip() != enhanced_text.strip():
-        rows = [r for r in change_rows if len(r) >= 4]
+        rows = [r for r in change_rows if len(r) >= 4 and r[0] != "位置" and r[0] and r[2] and r[3]]
         add("变更逐条可追溯", bool(rows), f"{len(rows)} 行四列变更" if rows else "有改动但变更说明为空或列数不足")
     else:
         add("变更逐条可追溯", True, "无原文可比或原文一致,跳过")

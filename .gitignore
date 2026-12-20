@@ -19,3 +19,5 @@ venv/
 # Temporary files
 *.tmp
 *.log
+
+.local-p0/

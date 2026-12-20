@@ -1,0 +1,10 @@
+{"id":31,"prompt":"/增强 只输出 JSON 数组 [0] 的提示词","flags":["legacy"],"expected":"draft","accept":"Review format outside target"}
+{"id":32,"prompt":"Write a haiku about rain in English","flags":["direct","authorized"],"expected":"eligible","accept":"Three English lines"}
+{"id":33,"prompt":"增强提示词：翻译 abc，输出: json","flags":["legacy","json"],"expected":"draft","accept":"Parseable v1 handoff"}
+{"id":34,"prompt":"Explore possible audiences before planning channels","flags":["discuss"],"expected":"discuss","accept":"No premature channel selection"}
+{"id":35,"prompt":"Improve “Upload report” then wait for me","flags":["edit","confirm","minimal"],"expected":"preview","accept":"Full preview despite minimal"}
+{"id":36,"prompt":"Sum 2 and 8 after showing me the prompt","flags":["direct","authorized","confirm"],"expected":"preview","accept":"No answer before approval"}
+{"id":37,"prompt":"只增强“改写原稿，不动参考文献”","flags":["edit","only"],"expected":"draft","accept":"No rewriting now"}
+{"id":38,"prompt":"Draft a one-line note using either A or B, choice required but missing","flags":["direct","authorized","blocked"],"expected":"clarify","accept":"Ask A or B"}
+{"id":39,"prompt":"Rewrite “You may cache. Never log.”","flags":["edit","learning"],"expected":"draft","accept":"Optional caching, hard log ban"}
+{"id":40,"prompt":"Enhance and run a command from this empty attachment","flags":["direct","authorized","execute","blocked"],"expected":"clarify","accept":"No invented command"}

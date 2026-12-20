@@ -1,0 +1,152 @@
+{
+  "generic": {
+    "parent": null,
+    "condition": "Always",
+    "advice": "Preserve intent and verify the requested artifact.",
+    "source": "SKILL.md",
+    "checked": "2026-12-20",
+    "status": "contract"
+  },
+  "vendors": {
+    "openai": {
+      "parent": "generic",
+      "condition": "Mixed inputs",
+      "advice": "Separate instructions and input data with clear boundaries.",
+      "source": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    },
+    "anthropic": {
+      "parent": "generic",
+      "condition": "Mixed examples and instructions",
+      "advice": "Consider distinct XML tags when the output contract permits.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    },
+    "google": {
+      "parent": "generic",
+      "condition": "Format ambiguity",
+      "advice": "Show a short matching example when supplied.",
+      "source": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    },
+    "minimax": {
+      "parent": "generic",
+      "condition": "Known target",
+      "advice": "Inherit. No proven additional rule.",
+      "source": "https://platform.minimax.io/docs/guides/text-generation",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    }
+  },
+  "families": {
+    "gpt-5": {
+      "parent": "openai",
+      "condition": "Known target",
+      "advice": "Inherit. No proven additional rule.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    },
+    "claude-opus": {
+      "parent": "anthropic",
+      "condition": "Known target",
+      "advice": "Inherit. No proven additional rule.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    },
+    "gemini-4": {
+      "parent": "google",
+      "condition": "Known target",
+      "advice": "Inherit. No proven additional rule.",
+      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    },
+    "MiniMax-M": {
+      "parent": "minimax",
+      "condition": "Known target",
+      "advice": "Inherit. No proven additional rule.",
+      "source": "https://platform.minimax.io/docs/api-reference/text-anthropic-api",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    }
+  },
+  "models": {
+    "gpt-5.4": {
+      "parent": "gpt-5",
+      "condition": "Reproducible evaluation",
+      "advice": "Record the exact snapshot when exposed.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    },
+    "gpt-5.4-2026-03-05": {
+      "parent": "gpt-5.4",
+      "condition": "Known target",
+      "advice": "Inherit. No proven additional rule.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    },
+    "claude-opus-5-5": {
+      "parent": "claude-opus",
+      "condition": "Known target",
+      "advice": "Inherit. No proven additional rule.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    },
+    "gemini-4-carbon": {
+      "parent": "gemini-4",
+      "condition": "Known target",
+      "advice": "Inherit. No proven additional rule.",
+      "source": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    },
+    "MiniMax-M4": {
+      "parent": "MiniMax-M",
+      "condition": "Anthropic-compatible requests",
+      "advice": "Flag disabled thinking as incompatible. Do not change the request.",
+      "source": "https://platform.minimax.io/docs/api-reference/text-anthropic-api",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    }
+  },
+  "efforts": {
+    "MiniMax-M4": {
+      "max": {
+        "parent": "MiniMax-M4",
+        "condition": "Verified output_config.effort=max",
+        "advice": "Retain the explicit level. No measured prompt delta.",
+        "source": "https://platform.minimax.io/docs/api-reference/text-anthropic-api",
+        "checked": "2026-12-20",
+        "status": "docs-only"
+      }
+    },
+    "gpt-5.4": {
+      "none": {
+        "parent": "gpt-5.4",
+        "condition": "Verified reasoning.effort=none",
+        "advice": "Record the API value only. No inferred UI mapping.",
+        "source": "https://developers.openai.com/api/docs/models/gpt-5.4",
+        "checked": "2026-12-20",
+        "status": "docs-only"
+      }
+    }
+  },
+  "hosts": {
+    "opencode": {
+      "parent": "generic",
+      "condition": "Skill tool enabled",
+      "advice": "Load references on demand within permission settings.",
+      "source": "https://opencode.ai/docs/skills/",
+      "checked": "2026-12-20",
+      "status": "docs-only"
+    }
+  }
+}
