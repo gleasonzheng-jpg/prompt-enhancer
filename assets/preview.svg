@@ -23,7 +23,7 @@
   <circle cx="90" cy="46" r="6" fill="#27C93F"/>
   <text x="114" y="51" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600">gleasonzheng-jpg / prompt-enhancer</text>
   <rect x="954" y="33" width="200" height="26" rx="13" fill="#122138" stroke="#58A6FF" stroke-width="1"/>
-  <text x="1054" y="50" text-anchor="middle" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">AGENT SKILL · v1.0.0</text>
+  <text x="1054" y="50" text-anchor="middle" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">AGENT SKILL · v1.1.0-beta.1</text>
 
   <!-- Header Strip -->
   <rect x="48" y="84" width="1104" height="44" rx="8" fill="url(#topGlow)" stroke="#30363D" stroke-width="1"/>

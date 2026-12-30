@@ -3,7 +3,7 @@ name: prompt-enhancer
 description: Refine prompts, clarify requirements or review an agent handoff. Use for /增强, 增强提示词：, 优化这个 prompt, 改写需求, 让 Agent 更好执行, 把需求写清楚, 补上下文 or explicit prompt-enhancer preferences. Leave ordinary tasks alone unless the user enabled preprocessing.
 license: MIT
 metadata:
-  version: "1.1.0-rc.1"
+  version: "1.1.0-beta.1"
 ---
 
 # Prompt Enhancer

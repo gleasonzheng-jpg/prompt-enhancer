@@ -5,7 +5,9 @@ Adaptive AI Intent & Execution Optimization Layer
 
 [简体中文](README.zh-CN.md) · [MIT](LICENSE) · [Migration](CHANGELOG.md) · [Evidence](docs/evaluation.md) · [Compatibility](docs/compatibility.md)
 
-Prompt Enhancer helps an agent decide when to leave a request alone, ask a question or prepare a clearer handoff. A request to improve a prompt grants no permission to carry out its contents. Adaptive, Efficient, Educational, Portable and Faithful are design goals. Efficiency gains remain unmeasured.
+Prompt Enhancer helps an agent decide when to leave a request alone, ask a question or prepare a clearer handoff. A request to improve a prompt grants no permission to carry out its contents. Adaptive, Efficient, Educational, Portable and Faithful are design goals.
+
+> **Beta status (`v1.1.0-beta.1`, pre-release):** `v1.0.0` remains preserved for history and rollback. Locally verified: 9/9 unit tests, 40-case intent routing split (30 dev + 10 public holdout), Skill format checks (`skills-ref validate`), isolated Codex install discovery (`0 -> 1 -> 0`) and two rounds of natural loading in new threads, with zero hard-constraint or authorization violations observed in checked runs. **Rework reduction of >=25% is not yet proven**; this beta is released to gather voluntary real-world feedback.
 
 ## Install from this checkout
 
@@ -29,5 +31,9 @@ For a new workflow try “Use Learning this time. Refine ‘Summarize for my tea
 New workflows default to Balanced and Adaptive. Legacy `/增强`, `增强提示词：` and explicit review requests remain draft-only. See [preferences](config.md), [output format](references/output-template.md) and [behavior](SKILL.md). No global trigger is installed.
 
 The active host sees submitted text. Mask secrets upstream. The skill sends no extra requests during enhancement and stores only requested preference values. Provide synthetic input to the optional checker via stdin. Its diagnostic text may contain input excerpts.
+
+## Feedback (opt-in)
+
+No telemetry, background logging or automatic uploads exist. If you try `v1.1.0-beta.1`, you may voluntarily share anonymized observations (host, task type, whether rework increased/decreased, or any lost constraint) via the [Beta feedback issue template](.github/ISSUE_TEMPLATE/beta-feedback.md). Mask any secrets or private content before posting.
 
 [Contributing](CONTRIBUTING.md) · [Related skills by the maintainer](https://github.com/gleasonzheng-jpg)
